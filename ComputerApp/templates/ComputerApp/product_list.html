@@ -1,0 +1,74 @@
+{% extends "ComputerApp/base.html" %}
+{% block title %}{% if selected %}{{ selected.name }}{% else %}Shop All Tech{% endif %} · NEXUS Tech{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">Your next upgrade starts here</span><h1>Power your world with <span>better tech.</span></h1><p>Discover laptops, desktops and everyday accessories picked to help you work smarter, play harder and create more.</p><a class="btn" href="#products">Explore products <span>→</span></a></div>
+  <div class="hero-visual"><div class="orbit"><div class="orbit-inner">💻</div></div><div class="float-tag one">✦ Curated tech essentials</div><div class="float-tag two">⚡ Ready for your next level</div></div>
+</section>
+<section class="benefits">
+  <div class="benefit"><div class="benefit-icon">🚚</div><div><strong>Easy ordering</strong><small>Simple and convenient checkout</small></div></div>
+  <div class="benefit"><div class="benefit-icon">🛡️</div><div><strong>Shop with confidence</strong><small>Clear product and stock details</small></div></div>
+  <div class="benefit"><div class="benefit-icon">💬</div><div><strong>Here to help</strong><small>Find the right tech for your needs</small></div></div>
+</section>
+<section class="featured" id="featured">
+  <div class="section-head"><div><span class="eyebrow">Handpicked for you</span><h2>Find your next <em>favorite.</em></h2></div>
+    <div class="car-tools"><button type="button" class="car-arrow" id="carPrev" aria-label="Previous">←</button><button type="button" class="car-arrow" id="carNext" aria-label="Next">→</button><a class="see-all" href="#products">See all products →</a></div></div>
+  <div class="car-viewport"><div class="car-track" id="carTrack"><!--CAR_START-->{% for item in items|slice:":10" %}{% with p=item.product %}
+    <article class="card">
+      <a class="thumb" href="{% url 'product_detail' p.pk %}" aria-label="{{ p.name }}">{% if item.cover %}<img src="{{ item.cover.image.url }}" alt="{{ p.name }}" loading="lazy">{% endif %}</a>
+      <div class="card-body"><div class="product-brand">{{ p.brand.name }}</div><h3><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></h3><div class="price">${{ p.price|floatformat:2 }}</div>
+      <div class="card-bottom"><a class="view-link" href="{% url 'product_detail' p.pk %}">View details ↗</a>{% if p.stock > 0 %}<form method="post" action="{% url 'add_to_cart' p.pk %}">{% csrf_token %}<input type="hidden" name="quantity" value="1"><button class="mini-add" type="submit">＋ Add</button></form>{% endif %}</div></div>
+    </article>{% endwith %}{% endfor %}<!--CAR_END--></div></div>
+  <div class="car-bar"><span id="carBar"></span></div>
+</section>
+<section id="products">
+  <div class="section-head"><div><span class="eyebrow">Find your perfect match</span><h2>{% if selected %}{{ selected.name }}{% elif query %}Search results{% else %}Explore our collection{% endif %}</h2><p>{{ total }} product{{ total|pluralize }} available</p></div></div>
+  <div class="toolbar">
+    <form class="search-form" method="get" action="{% url 'product_list' %}"><input class="field" type="search" name="q" placeholder="Search laptops, brands, accessories..." value="{{ query }}"><button class="btn" type="submit">Search</button></form>
+    <form method="get"><input type="hidden" name="q" value="{{ query }}"><select class="sort-select" name="sort" onchange="this.form.submit()"><option value="">Sort: Featured</option><option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to high</option><option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to low</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name: A–Z</option></select></form>
+  </div>
+  <nav class="pills" aria-label="Product categories"><a class="pill {% if not selected %}active{% endif %}" href="{% url 'product_list' %}">All products</a>{% for c in categories %}<a class="pill {% if selected and selected.pk == c.pk %}active{% endif %}" href="?category={{ c.pk }}">{{ c.name }}</a>{% endfor %}</nav>
+  {% if items %}
+  <div class="grid">
+    {% for item in items %}{% with p=item.product %}
+    <article class="card">
+      <a class="thumb" href="{% url 'product_detail' p.pk %}" aria-label="{{ p.name }}">{% if item.cover %}<img src="{{ item.cover.image.url }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="muted">Image coming soon</span>{% endif %}{% if item.photo_count > 1 %}<span class="photo-badge">{{ item.photo_count }} photos</span>{% endif %}</a>
+      <div class="card-body"><div class="product-brand">{{ p.brand.name }}</div><h3><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></h3><div class="price">${{ p.price|floatformat:2 }}</div>{% if p.stock > 0 %}<span class="stock">● In stock · {{ p.stock }} available</span>{% else %}<span class="stock out">● Currently unavailable</span>{% endif %}
+      <div class="card-bottom"><a class="view-link" href="{% url 'product_detail' p.pk %}">View details ↗</a>{% if p.stock > 0 %}<form method="post" action="{% url 'add_to_cart' p.pk %}">{% csrf_token %}<input type="hidden" name="quantity" value="1"><button class="mini-add" type="submit">＋ Add</button></form>{% else %}<button class="mini-add" disabled>Sold out</button>{% endif %}</div></div>
+    </article>{% endwith %}{% endfor %}
+  </div>
+  {% else %}<div class="empty"><div style="font-size:35px">🔎</div><h3>No products found</h3><p>Try another search or choose a different category.</p><a class="btn secondary" href="{% url 'product_list' %}">View all products</a></div>{% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+  var track=document.getElementById("carTrack"); if(!track) return;
+  var bar=document.getElementById("carBar"), INT=3200;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cards=[].slice.call(track.children).filter(function(c){return c.classList.contains("card")});
+  var step=function(){ var c=cards[1]||cards[0]; return c? c.offsetLeft-cards[0].offsetLeft : track.clientWidth/3; };
+  var paused=false, start=performance.now(), pausedAt=0;
+  function atEnd(){ return track.scrollLeft+track.clientWidth>=track.scrollWidth-6; }
+  function go(dir){
+    if(dir>0){ if(atEnd()) track.scrollTo({left:0}); else track.scrollBy({left:step()}); }
+    else { if(track.scrollLeft<4) track.scrollTo({left:track.scrollWidth}); else track.scrollBy({left:-step()}); }
+    start=performance.now();
+  }
+  document.getElementById("carNext").addEventListener("click",function(){go(1)});
+  document.getElementById("carPrev").addEventListener("click",function(){go(-1)});
+  var vp=track.parentElement;
+  function pause(){ if(!paused){ paused=true; pausedAt=performance.now(); } }
+  function resume(){ if(paused){ paused=false; start+=performance.now()-pausedAt; } }
+  vp.addEventListener("mouseenter",pause); vp.addEventListener("mouseleave",resume);
+  vp.addEventListener("touchstart",pause,{passive:true}); vp.addEventListener("touchend",function(){setTimeout(resume,2500)},{passive:true});
+  document.addEventListener("visibilitychange",function(){ document.hidden?pause():resume(); });
+  if(reduce){ bar.style.transform="scaleX(1)"; return; }
+  (function loop(t){
+    if(!paused){ var f=(t-start)/INT; if(f>=1){ go(1); f=0; } bar.style.transform="scaleX("+f+")"; }
+    requestAnimationFrame(loop);
+  })(performance.now());
+})();
+</script>
+{% endblock %}

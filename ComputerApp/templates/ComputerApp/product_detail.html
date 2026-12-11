@@ -1,0 +1,18 @@
+{% extends "ComputerApp/base.html" %}
+{% block title %}{{ product.name }} · NEXUS Tech{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'product_list' %}">← Back to shop</a>
+<div class="detail-grid">
+  <section>
+    {% if images %}<div class="gallery-main"><img id="main-photo" src="{{ images.0.image.url }}" alt="{{ product.name }}"></div>{% else %}<div class="gallery-main"><span class="muted">No product photo available</span></div>{% endif %}
+    {% if images|length > 1 %}<div class="thumbs" id="thumbs">{% for img in images %}<button type="button" data-src="{{ img.image.url }}" class="{% if forloop.first %}active{% endif %}" aria-label="View photo {{ forloop.counter }}"><img src="{{ img.image.url }}" alt=""></button>{% endfor %}</div>{% endif %}
+  </section>
+  <section class="detail-info"><span class="eyebrow">{{ product.category.name }}</span><div class="product-brand" style="margin-top:15px">{{ product.brand.name }}</div><h1>{{ product.name }}</h1><div class="detail-price">${{ product.price|floatformat:2 }}</div>{% if product.stock > 0 %}<span class="stock">● In stock · {{ product.stock }} available</span>{% else %}<span class="stock out">● Currently unavailable</span>{% endif %}
+    <p class="description">{{ product.description|linebreaksbr }}</p>
+    <div class="specs"><div class="spec"><small>BRAND</small><strong>{{ product.brand.name }}</strong></div><div class="spec"><small>CATEGORY</small><strong>{{ product.category.name }}</strong></div><div class="spec"><small>AVAILABILITY</small><strong>{% if product.stock > 0 %}In stock{% else %}Out of stock{% endif %}</strong></div><div class="spec"><small>PRODUCT PHOTOS</small><strong>{{ images|length }}</strong></div></div>
+    {% if product.stock > 0 %}<form class="buy-row" method="post" action="{% url 'add_to_cart' product.pk %}">{% csrf_token %}<input class="field quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity"><button class="btn" type="submit">🛒 Add to cart</button></form>{% else %}<button class="btn" disabled>Out of stock</button>{% endif %}
+  </section>
+</div>
+{% if related %}<section class="related"><div class="section-head"><div><span class="eyebrow">You may also like</span><h2>More in {{ product.category.name }}</h2></div></div><div class="grid">{% for item in related %}{% with r=item.product %}<article class="card"><a class="thumb" href="{% url 'product_detail' r.pk %}">{% if item.cover %}<img src="{{ item.cover.image.url }}" alt="{{ r.name }}" loading="lazy">{% endif %}</a><div class="card-body"><div class="product-brand">{{ r.brand.name }}</div><h3>{{ r.name }}</h3><div class="price">${{ r.price|floatformat:2 }}</div><a class="view-link" href="{% url 'product_detail' r.pk %}">View details ↗</a></div></article>{% endwith %}{% endfor %}</div></section>{% endif %}
+{% endblock %}
+{% block scripts %}{% if images|length > 1 %}<script>(function(){const main=document.getElementById('main-photo');const buttons=document.querySelectorAll('#thumbs button');buttons.forEach(btn=>btn.addEventListener('click',()=>{main.src=btn.dataset.src;buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active')}))})();</script>{% endif %}{% endblock %}

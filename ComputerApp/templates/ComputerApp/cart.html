@@ -1,0 +1,11 @@
+{% extends "ComputerApp/base.html" %}
+{% block title %}Your Cart · NEXUS Tech{% endblock %}
+{% block content %}
+<div class="page-title"><span class="eyebrow">Almost yours</span><h1>Your shopping cart</h1><p class="muted small">Review your items before checking out.</p></div>
+{% if items %}
+<div class="cart-layout"><section class="panel">
+{% for item in items %}<div class="cart-row"><a class="cart-image" href="{% url 'product_detail' item.product.pk %}">{% with photo=item.product.productimage_set.first %}{% if photo %}<img src="{{ photo.image.url }}" alt="{{ item.product.name }}">{% else %}💻{% endif %}{% endwith %}</a><div><h3><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a></h3><div class="muted small">${{ item.product.price|floatformat:2 }} each</div><form class="qty-form" method="post" action="{% url 'update_cart' item.product.pk %}">{% csrf_token %}<input class="field" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" aria-label="Quantity"><button class="mini-add" type="submit">Update</button></form></div><div><strong>${{ item.line_total|floatformat:2 }}</strong><form method="post" action="{% url 'remove_from_cart' item.product.pk %}">{% csrf_token %}<button class="text-button" type="submit">Remove</button></form></div></div>{% endfor %}
+<a class="back" style="margin:18px 0 0" href="{% url 'product_list' %}">← Continue shopping</a>
+</section><aside class="panel"><h3 style="margin:0 0 15px">Order summary</h3><div class="summary-line"><span>Items ({{ count }})</span><strong>${{ total|floatformat:2 }}</strong></div><div class="summary-line"><span>Shipping</span><span>Calculated separately</span></div><div class="summary-line total"><span>Subtotal</span><span>${{ total|floatformat:2 }}</span></div><p class="muted small">Your order total is confirmed when you place your order.</p><a class="btn full" href="{% url 'checkout' %}">Continue to checkout →</a></aside></div>
+{% else %}<div class="empty"><div style="font-size:42px">🛒</div><h2>Your cart is waiting for something great</h2><p>Add a laptop, accessory or other tech essential to get started.</p><a class="btn" href="{% url 'product_list' %}">Explore the shop</a></div>{% endif %}
+{% endblock %}

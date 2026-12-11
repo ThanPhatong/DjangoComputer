@@ -1,0 +1,5 @@
+{% extends "ComputerApp/base.html" %}
+{% block title %}Order placed · NEXUS Tech{% endblock %}
+{% block content %}
+<div class="panel success-box"><div class="success-icon">✓</div><span class="eyebrow">Thank you for shopping with us</span><h1>Your order is placed!</h1><p class="muted">Thanks, {{ order.customer.name }}. Your order has been recorded successfully.</p><div class="panel" style="text-align:left;margin:25px 0;background:#0d1729"><div class="summary-line"><span>Order number</span><strong>#{{ order.pk }}</strong></div><div class="summary-line"><span>Order status</span><strong>{{ order.status }}</strong></div>{% for item in order.orderitem_set.all %}<div class="summary-line"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>${{ item.price|floatformat:2 }}</strong></div>{% endfor %}<div class="summary-line total"><span>Order total</span><span>${{ order.total_amount|floatformat:2 }}</span></div></div><p class="muted small">We have saved your contact and delivery details with this order.</p><a class="btn" href="{% url 'product_list' %}">Continue shopping</a></div>
+{% endblock %}

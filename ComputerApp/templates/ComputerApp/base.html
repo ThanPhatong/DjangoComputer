@@ -1,0 +1,657 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1e">
+<title>{% block title %}TIMELESS · Technology Store{% endblock %}</title>  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+    --bg: #090909;
+    --panel: #141414;
+    --panel2: #1c1c1c;
+    --line: rgba(212, 175, 55, 0.18);
+
+    --text: #f5f5f5;
+    --muted: #a3a3a3;
+
+    --blue: #D4AF37;
+    --cyan: #F5D76E;
+    --purple: #B8860B;
+
+    --green: #54d69a;
+    --red: #ff6b82;
+
+    --shadow: 0 22px 60px rgba(0,0,0,.45);
+}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% -10%,rgba(51,106,211,.2),transparent 38%),radial-gradient(ellipse at 95% 15%,rgba(92,53,172,.16),transparent 32%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    .topline{background:#0d1830;border-bottom:1px solid var(--line);color:#b8c7e2;font-size:12px;text-align:center;padding:8px 12px;letter-spacing:.04em}.topline strong{color:var(--cyan)}
+    .site-header{position:sticky;top:0;z-index:30;background:rgba(8,14,27,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{display:flex;align-items:center;gap:11px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.04em}.logo-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 8px 25px #4d8dff55;font-size:19px}.logo span em{font-style:normal;color:var(--cyan)}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#c2cce0;font-size:14px}.navlinks a:hover{color:white}.nav-actions{display:flex;align-items:center;gap:12px}.cart-link{border:1px solid var(--line);background:#14213a;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700}.cart-count{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:99px;background:var(--blue);color:white;font-size:11px}
+    main{min-height:65vh;padding:34px 0 76px}.messages{display:grid;gap:8px;margin-bottom:18px}.message{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:#13223a;color:#dce8ff;font-size:14px}.message.error{border-color:#ff6b8266;color:#ffc4cd}.message.success{border-color:#54d69a66;color:#b7ffdc}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:18px;height:1px;background:var(--cyan)}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;letter-spacing:-.04em}.muted{color:var(--muted)}.small{font-size:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,var(--blue),#7166ff);color:white;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 10px 25px #4d8dff35;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#172641;border:1px solid var(--line);box-shadow:none;color:#e7efff}.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:350px;padding:52px 56px;border:1px solid #719bff2e;border-radius:28px;background:linear-gradient(115deg,#14294b 0%,#101b32 55%,#241a48 100%);box-shadow:var(--shadow);margin-bottom:42px}.hero:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;right:7%;top:-170px;background:#477cff2a;filter:blur(3px)}.hero-copy{position:relative;z-index:1}.hero h1{font-size:clamp(38px,5vw,60px);max-width:620px;margin:17px 0 15px}.hero h1 span{background:linear-gradient(90deg,#6ba7ff,#57e4d5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:490px;color:#b7c6df;margin:0 0 25px}.hero-visual{position:relative;z-index:1;display:grid;place-items:center;min-height:235px}.orbit{width:250px;height:250px;border-radius:50%;border:1px solid #8cb2ff55;display:grid;place-items:center;box-shadow:0 0 0 28px #709cff0b,0 0 0 58px #709cff08}.orbit-inner{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#527dfb44,#111c35 70%);font-size:100px;filter:drop-shadow(0 20px 22px #0008)}.float-tag{position:absolute;padding:10px 13px;border:1px solid #ffffff22;border-radius:12px;background:#101b31dd;backdrop-filter:blur(12px);font-size:12px;font-weight:700}.float-tag.one{top:18px;right:0}.float-tag.two{bottom:25px;left:0;color:var(--cyan)}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 44px}.benefit{display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#101a2b99}.benefit-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1b3155;font-size:19px}.benefit strong{display:block;font-size:13px}.benefit small{color:var(--muted);font-size:11px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 20px}.section-head h2{font-size:29px;margin:8px 0 0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.search-form{display:flex;gap:8px;flex:1;max-width:480px}.field{width:100%;background:#0f1a2e;border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);outline:none}.field:focus{border-color:#6097ff;box-shadow:0 0 0 3px #4d8dff20}.search-form .field{min-width:0}.sort-select{background:#0f1a2e;color:#dce6f8;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+    .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.pill{padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:#101a2b;color:#b8c7df;font-size:12px;font-weight:700}.pill:hover,.pill.active{background:#2855a0;border-color:#4d8dff;color:white}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#14213a,#0f192b);transition:.22s;display:flex;flex-direction:column}.card:hover{transform:translateY(-5px);border-color:#649aff77;box-shadow:0 18px 40px #0005}.thumb{position:relative;display:grid;place-items:center;aspect-ratio:1.35;background:radial-gradient(ellipse,#263d65 0%,#15243c 55%,#101a2b 100%);overflow:hidden}.thumb img{width:88%;height:88%;object-fit:contain;transition:transform .3s}.card:hover .thumb img{transform:scale(1.06)}.photo-badge{position:absolute;top:12px;right:12px;padding:5px 8px;border-radius:7px;background:#080e1bdc;color:#dce8ff;font-size:10px}.card-body{display:flex;flex-direction:column;gap:7px;padding:15px;flex:1}.product-brand{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase}.card h3{font-size:15px;letter-spacing:-.02em;margin:0;min-height:36px}.price{font:700 20px "Space Grotesk",sans-serif;color:#fff}.stock{font-size:11px;color:var(--green)}.stock.out{color:var(--red)}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}.view-link{font-size:11px;font-weight:800;color:#8fb5ff}.mini-add{border:1px solid #4d8dff66;background:#1c3b6b;color:white;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer}.mini-add:hover{background:#2b5da6}.empty{padding:45px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+    .detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:start}.gallery-main{aspect-ratio:1.15;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse,#243c64,#111b2e 70%);display:grid;place-items:center;overflow:hidden}.gallery-main img{width:90%;height:90%;object-fit:contain}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.thumbs button{width:76px;height:65px;border:1px solid var(--line);border-radius:11px;background:#15243b;padding:4px;cursor:pointer}.thumbs button.active{border:2px solid var(--blue)}.thumbs img{width:100%;height:100%;object-fit:contain}.detail-info{padding:12px 0}.detail-info h1{font-size:36px;margin:10px 0}.detail-price{font:700 32px "Space Grotesk",sans-serif;margin:17px 0 8px}.description{color:#b4c1d6;font-size:14px;line-height:1.8}.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.spec{padding:12px;border:1px solid var(--line);border-radius:12px;background:#101a2b}.spec small{display:block;color:var(--muted);font-size:10px}.spec strong{font-size:13px}.buy-row{display:flex;gap:10px;margin-top:22px}.quantity{width:76px;text-align:center}.back{display:inline-block;color:#9dbbff;font-size:13px;margin-bottom:18px}.related{margin-top:55px}
+    .page-title{margin:0 0 23px}.page-title h1{font-size:34px;margin:7px 0}.panel{border:1px solid var(--line);border-radius:19px;background:#111c30;padding:22px}.cart-layout,.checkout-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:22px;align-items:start}.cart-row{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-row:last-child{border:0}.cart-image{width:90px;height:75px;border-radius:12px;background:#1a2a46;display:grid;place-items:center}.cart-image img{width:90%;height:90%;object-fit:contain}.cart-row h3{font-size:15px;margin:0 0 5px}.qty-form{display:flex;gap:7px;align-items:center;margin-top:9px}.qty-form input{width:60px;padding:7px}.text-button{background:none;border:0;color:#ff8b9c;font-size:11px;cursor:pointer}.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:#bdc9dd;font-size:13px}.summary-line.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;color:white;font-weight:800;font-size:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group{display:grid;gap:6px}.form-group.full{grid-column:1/-1}.form-group label{font-size:12px;color:#bdc9dd;font-weight:700}.form-group textarea{min-height:100px;resize:vertical}.error-text{color:#ff9eae;font-size:13px;margin-bottom:12px}
+    .success-box{text-align:center;max-width:680px;margin:30px auto;padding:45px 30px}.success-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#1c5946;color:#8fffc5;font-size:35px}.success-box h1{font-size:36px}.footer{border-top:1px solid var(--line);background:#080d18;padding:34px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:#eaf1ff}
+    @media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:38px}.navlinks{gap:15px}}
+    @media(max-width:700px){.wrap{width:min(100% - 28px,1180px)}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.navlinks{order:3;width:100%;justify-content:center;padding:7px 0 2px}.hero{grid-template-columns:1fr;padding:32px 24px}.hero h1{font-size:40px}.hero-visual{min-height:190px}.orbit{width:190px;height:190px}.orbit-inner{width:145px;height:145px;font-size:75px}.benefits{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card-body{padding:12px}.card h3{font-size:13px}.price{font-size:17px}.detail-grid,.cart-layout,.checkout-layout{grid-template-columns:1fr}.detail-info h1{font-size:29px}.section-head h2{font-size:25px}}
+    @media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:18px}.cart-link{padding:9px 10px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.cart-row{grid-template-columns:65px 1fr}.cart-image{width:65px;height:65px}.cart-row>div:last-child{grid-column:2}.hero h1{font-size:35px}}
+  
+    /* ===== Scroll animations ===== */
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));z-index:60;pointer-events:none}
+    .js [data-reveal]{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+    .js [data-reveal="left"]{transform:translateX(-40px)}.js [data-reveal="right"]{transform:translateX(40px)}
+    .js [data-reveal].in{opacity:1;transform:none}
+    .site-header{transition:box-shadow .3s,background .3s}.site-header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35);background:rgba(8,14,27,.96)}
+    .orbit{animation:spin-glow 8s ease-in-out infinite}.orbit-inner{animation:bob 4.5s ease-in-out infinite}
+    .float-tag.one{animation:bob 5s ease-in-out infinite}.float-tag.two{animation:bob 5s ease-in-out -2.5s infinite}
+    .hero:before{animation:drift 12s ease-in-out infinite alternate}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes spin-glow{0%,100%{box-shadow:0 0 0 28px #709cff0b,0 0 0 58px #709cff08}50%{box-shadow:0 0 0 38px #709cff14,0 0 0 78px #709cff0a}}
+    @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,40px)}}
+    .auto-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#14213a;color:#e7efff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+    .auto-btn:hover{border-color:#649aff77}.auto-btn.on{background:linear-gradient(100deg,var(--blue),#7166ff);border-color:transparent;box-shadow:0 8px 22px #4d8dff44}
+    @media(max-width:520px){.auto-btn .lbl{display:none}}
+    @media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}.orbit,.orbit-inner,.float-tag,.hero:before{animation:none}}
+  
+    /* ===== Features: wishlist, fly-to-cart, tilt, back-to-top, toast ===== */
+    .wish-btn{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff2a;background:#080e1bcc;color:#c9d6ee;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s,background .2s,color .2s;backdrop-filter:blur(6px)}
+    .wish-btn:hover{transform:scale(1.15)}.wish-btn.on{color:#ff6b82;background:#3a1626cc;border-color:#ff6b8277}.wish-btn.pop{animation:heartpop .5s cubic-bezier(.2,.9,.3,1.6)}
+    @keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+    .wish-count{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#14213a;padding:10px 13px;border-radius:12px;font-size:13px;font-weight:700;color:#ff8b9c}
+    .fly-img{position:fixed;z-index:100;pointer-events:none;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 18px 40px #0008;transition:transform .75s cubic-bezier(.5,-.1,.7,.5),opacity .75s,left .75s cubic-bezier(.4,0,.6,1),top .75s cubic-bezier(.4,-.4,.6,1),width .75s,height .75s}
+    .cart-link.bump{animation:bump .55s cubic-bezier(.2,.9,.3,1.6)}.cart-count.bump{animation:bump .55s}
+    @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.25)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+    .to-top{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 26px #4d8dff55;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:.3s}
+    .to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{filter:brightness(1.15);transform:translateY(-3px)}
+    .toast{position:fixed;left:50%;bottom:30px;z-index:90;transform:translate(-50%,30px);opacity:0;padding:11px 18px;border:1px solid var(--line);border-radius:12px;background:#13223aee;color:#e7efff;font-size:13px;font-weight:700;backdrop-filter:blur(10px);box-shadow:var(--shadow);transition:.35s;pointer-events:none}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .thumb img{will-change:transform}
+    @media(prefers-reduced-motion:reduce){.wish-btn.pop,.cart-link.bump,.cart-count.bump{animation:none}}
+  
+    /* ===== Featured carousel (auto-sliding) ===== */
+    .featured{margin:0 0 50px}
+    .featured .section-head h2 em{font-family:"Space Grotesk",serif;font-style:italic;font-weight:500;background:linear-gradient(90deg,#6ba7ff,#57e4d5);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+    .car-tools{display:flex;align-items:center;gap:10px}.car-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#14213a;color:#e7efff;font-size:18px;cursor:pointer;transition:.2s}
+    .car-arrow:hover{background:#2855a0;border-color:#4d8dff;transform:translateY(-2px)}.car-arrow:active{transform:scale(.92)}
+    .see-all{margin-left:8px;font-size:13px;font-weight:800;color:#8fb5ff;white-space:nowrap}.see-all:hover{color:#fff}
+    .car-viewport{position:relative}
+    .car-track{display:flex;gap:17px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 14px;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+    .car-track::-webkit-scrollbar{display:none}
+    .car-track>.card{flex:0 0 calc((100% - 51px)/3.15);scroll-snap-align:start}
+    .car-bar{height:3px;border-radius:3px;background:#ffffff14;margin-top:6px;overflow:hidden}.car-bar span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:3px}
+    @media(max-width:700px){.car-track>.card{flex-basis:72%}.see-all{display:none}}
+
+/* =====================================
+   TIMELESS - BLACK & GOLD THEME
+===================================== */
+
+/* Main background */
+body {
+    background:
+        radial-gradient(
+            ellipse at 12% -10%,
+            rgba(212,175,55,.10),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 95% 15%,
+            rgba(184,134,11,.08),
+            transparent 32%
+        ),
+        var(--bg);
+}
+
+/* Announcement bar */
+.topline {
+    background: #111111;
+}
+
+.topline strong {
+    color: #D4AF37;
+}
+
+/* Navbar */
+.site-header {
+    background: rgba(9,9,9,.92);
+}
+
+.site-header.scrolled {
+    background: rgba(9,9,9,.97);
+}
+
+.navlinks a:hover {
+    color: #D4AF37;
+}
+
+/* Logo */
+.logo-mark {
+    background: linear-gradient(135deg, #F5D76E, #A87912);
+    box-shadow: 0 8px 25px #D4AF3744;
+}
+
+.logo span em {
+    color: #D4AF37;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(100deg, #A87912, #F5D76E);
+    color: #090909;
+    box-shadow: 0 10px 25px #D4AF3730;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+.btn.secondary {
+    background: #1c1c1c;
+    border: 1px solid var(--line);
+    color: #F5D76E;
+}
+
+/* Hero section */
+.hero {
+    border-color: #D4AF3740;
+    background: linear-gradient(
+        115deg,
+        #1b1b1b 0%,
+        #101010 55%,
+        #30230d 100%
+    );
+}
+
+.hero:before {
+    background: #D4AF3720;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #F5D76E,
+        #D4AF37
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.orbit {
+    border-color: #D4AF3766;
+    box-shadow:
+        0 0 0 28px #D4AF370b,
+        0 0 0 58px #D4AF3708;
+}
+
+.orbit-inner {
+    background: radial-gradient(
+        circle,
+        #D4AF3730,
+        #111111 70%
+    );
+}
+
+/* Hero labels */
+.eyebrow,
+.float-tag.two {
+    color: #F5D76E;
+}
+
+.eyebrow:before {
+    background: #D4AF37;
+}
+
+/* Benefits */
+.benefit-icon {
+    background: #30260f;
+}
+
+/* Search fields */
+.field:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 3px #D4AF3720;
+}
+
+.sort-select:focus {
+    border-color: #D4AF37;
+}
+
+/* Categories */
+.pill:hover,
+.pill.active {
+    background: #8B6914;
+    border-color: #D4AF37;
+    color: #ffffff;
+}
+
+/* Product cards */
+.card {
+    background: linear-gradient(
+        160deg,
+        #202020,
+        #111111
+    );
+}
+
+.card:hover {
+    border-color: #D4AF3780;
+    box-shadow: 0 18px 40px #0008;
+}
+
+.thumb {
+    background: radial-gradient(
+        ellipse,
+        #39301b 0%,
+        #201b10 55%,
+        #111111 100%
+    );
+}
+
+.product-brand {
+    color: #D4AF37;
+}
+
+.view-link {
+    color: #F5D76E;
+}
+
+.mini-add {
+    border-color: #D4AF3766;
+    background: #30260f;
+    color: #F5D76E;
+}
+
+.mini-add:hover {
+    background: #594414;
+}
+
+/* Product detail */
+.thumbs button.active {
+    border-color: #D4AF37;
+}
+
+.back {
+    color: #F5D76E;
+}
+
+/* Cart and checkout */
+.cart-link,
+.auto-btn,
+.car-arrow {
+    background: #1c1c1c;
+}
+
+.cart-count {
+    background: #D4AF37;
+    color: #090909;
+}
+
+.auto-btn:hover,
+.car-arrow:hover {
+    border-color: #D4AF37;
+}
+
+.auto-btn.on {
+    background: linear-gradient(100deg, #A87912, #F5D76E);
+    color: #090909;
+}
+
+/* Wishlist */
+.wish-count {
+    color: #F5D76E;
+}
+
+.wish-btn {
+    color: #D4AF37;
+}
+
+/* Back to top */
+.to-top {
+    background: linear-gradient(
+        135deg,
+        #F5D76E,
+        #A87912
+    );
+    color: #090909;
+    box-shadow: 0 10px 26px #D4AF3740;
+}
+
+/* Scroll progress */
+.scroll-progress {
+    background: linear-gradient(
+        90deg,
+        #A87912,
+        #F5D76E,
+        #D4AF37
+    );
+}
+
+/* Featured products */
+.featured .section-head h2 em {
+    background: linear-gradient(
+        90deg,
+        #F5D76E,
+        #D4AF37
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.see-all {
+    color: #F5D76E;
+}
+
+.car-bar span {
+    background: linear-gradient(
+        90deg,
+        #A87912,
+        #F5D76E
+    );
+}
+
+/* Footer */
+.footer {
+    background: #050505;
+}
+
+.footer strong {
+    color: #D4AF37;
+}
+
+/* TIMELESS FOOTER */
+.footer {
+    background: #090909;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 55px 0 20px;
+    margin-top: 70px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand h2 {
+    color: #D4AF37;
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: #A3A3A3;
+    max-width: 350px;
+    line-height: 1.8;
+}
+
+.footer-contact h3 {
+    color: #F5D76E;
+    margin-bottom: 18px;
+}
+
+.footer-contact p {
+    color: #A3A3A3;
+    margin: 13px 0;
+}
+
+.footer-contact i {
+    color: #D4AF37;
+    width: 25px;
+}
+
+.footer-contact a {
+    color: #A3A3A3;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.footer-contact a:hover {
+    color: #D4AF37;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(212, 175, 55, .18);
+    padding-top: 20px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+.footer-bottom p {
+    margin: 8px 0;
+}
+
+@media (max-width: 650px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+  </style>
+  <script>document.documentElement.classList.add("js")</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="topline">⚡ LEVEL UP YOUR SETUP &nbsp;·&nbsp; <strong>Quality tech. Smart prices. Easy shopping.</strong></div>
+  <header class="site-header">
+    <div class="wrap nav">
+<a class="logo" href="{% url 'product_list' %}">
+    <span class="logo-mark">✦</span>
+    <span>TIMELESS</span>
+</a>
+      <nav class="navlinks"><a href="{% url 'product_list' %}">Home</a><a href="{% url 'product_list' %}#products">Shop</a><a href="{% url 'admin:index' %}">Admin</a></nav>
+      <div class="nav-actions"><span class="wish-count" id="wishCount" title="Your wishlist">♥ <span id="wishNum">0</span></span><button type="button" class="auto-btn" id="autoScroll" aria-pressed="false" title="Make the page scroll by itself"><span class="ico">▶</span><span class="lbl">Auto-scroll</span></button><a class="cart-link" href="{% url 'cart' %}">🛒 Cart <span class="cart-count">{{ cart_count|default:0 }}</span></a></div>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+<footer class="footer">
+    <div class="wrap footer-container">
+
+        <div class="footer-brand">
+            <h2>✦ TIMELESS</h2>
+            <p>
+                Technology that defines your lifestyle.
+                Discover quality tech at smart prices.
+            </p>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:092445468">092 445 468</a>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:timeliss67@gmail.com">
+                    timeliss67@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                In Your Heart ❤️
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © {% now "Y" %} TIMELESS. All Rights Reserved.
+        </p>
+        <p>Made with ❤️ for our customers.</p>
+    </div>
+</footer>
+  {% block scripts %}{% endblock %}
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <script>
+  (function(){
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* 1. Scroll-reveal: tag elements automatically, then fade/slide them in */
+    var sel = ".hero-copy,.hero-visual,.benefit,.section-head,.toolbar,.pills,.card,.detail-grid>*,.related,.page-title,.panel,.cart-row,.success-box,.empty,.footer-inner";
+    var els = [].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el){
+      el.setAttribute("data-reveal", el.matches(".hero-copy")?"left":el.matches(".hero-visual")?"right":"");
+      var sibs = el.parentElement ? [].slice.call(el.parentElement.children).filter(function(c){return c.hasAttribute("data-reveal")}) : [];
+      var i = Math.max(0, sibs.indexOf(el));
+      el.style.setProperty("--d", Math.min(i,7)*70 + "ms");
+    });
+    if("IntersectionObserver" in window && !reduce){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+      },{threshold:.12, rootMargin:"0px 0px -6% 0px"});
+      els.forEach(function(el){ io.observe(el); });
+    } else { els.forEach(function(el){ el.classList.add("in"); }); }
+
+    /* 2. Progress bar + header shadow */
+    var bar = document.getElementById("scrollProgress"), header = document.querySelector(".site-header");
+    function onScroll(){
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (max>0 ? scrollY/max : 0) + ")";
+      header.classList.toggle("scrolled", scrollY > 10);
+    }
+    addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+    /* 3. Auto-scroll: the page scrolls itself down, pauses at the bottom, glides back up, repeats.
+          Any wheel / touch / key / click stops it. */
+    var btn = document.getElementById("autoScroll");
+    var raf = null, state = "down", last = 0, y = 0, hold = 0, SPEED = 90; /* px per second */
+    function maxY(){ return document.documentElement.scrollHeight - innerHeight; }
+    function setBtn(on){
+      btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
+      btn.querySelector(".ico").textContent = on ? "❚❚" : "▶";
+      btn.querySelector(".lbl").textContent = on ? "Pause" : "Auto-scroll";
+    }
+    function jump(v){ window.scrollTo({top:v, behavior:"instant"}); }
+    function tick(t){
+      var dt = Math.min(0.05, (t - last)/1000); last = t;
+      if(state === "down"){
+        y += SPEED*dt; jump(y);
+        if(y >= maxY()-1){ state = "holdBottom"; hold = t + 1600; }
+      } else if(state === "holdBottom"){
+        if(t > hold){ state = "up"; }
+      } else if(state === "up"){
+        y -= Math.max(260, y*1.1)*dt; if(y<0) y=0; jump(y);
+        if(y <= 0){ state = "holdTop"; hold = t + 1200; }
+      } else if(state === "holdTop"){
+        if(t > hold){ state = "down"; }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(){
+      y = scrollY; state = (y >= maxY()-1) ? "up" : "down"; last = performance.now();
+      setBtn(true); raf = requestAnimationFrame(tick);
+    }
+    function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } setBtn(false); }
+    btn.addEventListener("click", function(e){ e.stopPropagation(); raf ? stop() : start(); });
+    ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){
+      addEventListener(ev, function(e){ if(raf && !(e.target && e.target.closest && e.target.closest("#autoScroll"))) stop(); }, {passive:true});
+    });
+  })();
+  </script>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+  (function(){
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function ls(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"[]"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return []; } }
+    var toastEl=document.getElementById("toast"), tt;
+    function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){toastEl.classList.remove("show")},1800); }
+
+    /* Wishlist hearts */
+    var wish = ls("nexus_wish");
+    var wnum = document.getElementById("wishNum");
+    function cardKey(card){
+      var a = card.querySelector("a[href*='/product/']"); if(a){ var m=a.getAttribute("href").match(/product\/(\d+)/); if(m) return m[1]; }
+      var h = card.querySelector("h3"); return h ? h.textContent.trim() : "";
+    }
+    function upd(){ wnum.textContent = wish.length; }
+    [].forEach.call(document.querySelectorAll(".card .thumb"), function(th){
+      var card = th.closest(".card"), key = cardKey(card); if(!key) return;
+      var b = document.createElement("button"); b.type="button"; b.className="wish-btn"; b.setAttribute("aria-label","Save to wishlist"); b.textContent="♥";
+      if(wish.indexOf(key)>-1) b.classList.add("on");
+      b.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        var i = wish.indexOf(key);
+        if(i>-1){ wish.splice(i,1); b.classList.remove("on"); toast("Removed from wishlist"); }
+        else { wish.push(key); b.classList.add("on"); toast("♥ Saved to wishlist"); }
+        b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+        ls("nexus_wish", wish); upd();
+      });
+      th.appendChild(b);
+    });
+    upd();
+
+    /* Fly-to-cart animation, then the normal form submit still happens */
+    var cartLink = document.querySelector(".cart-link");
+    [].forEach.call(document.querySelectorAll("form[action*='/cart/add/']"), function(f){
+      f.addEventListener("submit", function(e){
+        if(f.dataset.flying || reduce) return;
+        var src = (f.closest(".card") || document).querySelector(".card img, .gallery-main img");
+        if(f.closest(".card")) src = f.closest(".card").querySelector("img");
+        if(!src || !cartLink) return;
+        e.preventDefault(); f.dataset.flying = "1";
+        var r = src.getBoundingClientRect(), t = cartLink.getBoundingClientRect();
+        var fly = document.createElement("img"); fly.src = src.src; fly.className = "fly-img";
+        fly.style.cssText = "left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;opacity:1";
+        document.body.appendChild(fly); void fly.offsetWidth;
+        fly.style.left = (t.left + t.width/2 - 20) + "px"; fly.style.top = (t.top + t.height/2 - 20) + "px";
+        fly.style.width = "40px"; fly.style.height = "40px"; fly.style.opacity = ".4";
+        setTimeout(function(){
+          fly.remove(); cartLink.classList.add("bump");
+          var cc = cartLink.querySelector(".cart-count"); if(cc){ cc.classList.add("bump"); cc.textContent = (parseInt(cc.textContent)||0) + 1; }
+        }, 720);
+        setTimeout(function(){ f.submit(); }, 900);
+      });
+    });
+
+    /* 3D tilt on product images */
+    if(!reduce && matchMedia("(hover:hover)").matches){
+      [].forEach.call(document.querySelectorAll(".card .thumb"), function(th){
+        var img = th.querySelector("img"); if(!img) return;
+        th.addEventListener("mousemove", function(e){
+          var r = th.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+          img.style.transition = "transform .08s"; img.style.transform = "perspective(600px) rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg) scale(1.08)";
+        });
+        th.addEventListener("mouseleave", function(){ img.style.transition = "transform .4s"; img.style.transform = ""; });
+      });
+    }
+
+    /* Back to top */
+    var top = document.getElementById("toTop");
+    addEventListener("scroll", function(){ top.classList.toggle("show", scrollY > 600); }, {passive:true});
+    top.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduce?"auto":"smooth"}); });
+  })();
+  </script>
+</body>
+</html>
